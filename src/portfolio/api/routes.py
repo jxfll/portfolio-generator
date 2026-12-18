@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Form, Request
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
+from typing import Literal
 from portfolio.config import settings
 from portfolio.schemas import AssetAllocation, PortfolioMetrics, PortfolioResponse
 from portfolio.services.charts import clusters_scatter, dendrogram_chart, portfolio_pie
@@ -72,7 +73,7 @@ def generate(
 
 @router.get("/api/portfolio", response_model=PortfolioResponse)
 def api_portfolio(
-    risk_profile: str = "moderate",
+    risk_profile: Literal["conservative", "moderate", "aggressive"] = "moderate",
     amount: float = 100000,
     horizon: int = 1,
 ):

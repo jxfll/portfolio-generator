@@ -1,11 +1,12 @@
 from pathlib import Path
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 PACKAGE_DIR = Path(__file__).resolve().parent
 
 
 class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_prefix="PORTFOLIO_")
     risk_free_rate: float = 0.01
     n_clusters: int = 3
 
@@ -17,9 +18,6 @@ class Settings(BaseSettings):
     templates_dir: Path = PACKAGE_DIR / "templates"
     static_dir: Path = PACKAGE_DIR / "static"
     charts_dir: Path = PACKAGE_DIR / "static" / "charts"
-
-    class Config:
-        env_prefix = "PORTFOLIO_"
 
 
 settings = Settings()
