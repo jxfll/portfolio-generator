@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{% block title %}Portfolio Generator{% endblock %}</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Diversified portfolio generator</h1>
+    </header>
+    <main>{% block content %}{% endblock %}</main>
+    <footer>
+      <p>Not an investment recommendation.</p>
+    </footer>
+  </body>
+</html>

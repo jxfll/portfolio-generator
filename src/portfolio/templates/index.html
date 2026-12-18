@@ -1,0 +1,28 @@
+{% extends "base.html" %} {% block content %}
+<form method="post" action="/generate" class="form">
+  <label>
+    Risk-profile
+    <select name="risk_profile" required>
+      <option value="conservative">Conservative</option>
+      <option value="moderate" selected>Moderate</option>
+      <option value="aggressive">Aggressive</option>
+    </select>
+  </label>
+  <label>
+    Amount
+    <input
+      type="number"
+      name="amount"
+      value="100000"
+      min="1"
+      step="1000"
+      required
+    />
+  </label>
+  <label>
+    Horizon (years)
+    <input type="number" name="horizon" value="1" min="1" max="10" required />
+  </label>
+  <button type="submit">Generate portfolio</button>
+</form>
+{% endblock %}

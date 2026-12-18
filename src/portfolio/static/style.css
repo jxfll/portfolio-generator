@@ -1,0 +1,49 @@
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+header h1 {
+  font-size: 1.5rem;
+}
+.form {
+  display: grid;
+  gap: 1rem;
+  max-width: 400px;
+}
+.form label {
+  display: grid;
+  gap: 0.25rem;
+}
+.form button {
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+.table th,
+.table td {
+  border: 1px solid #ddd;
+  padding: 0.5rem;
+  text-align: left;
+}
+.metrics {
+  margin: 1rem 0;
+}
+.charts {
+  display: grid;
+  gap: 1rem;
+}
+.charts img {
+  max-width: 100%;
+  border: 1px solid #eee;
+}
+footer {
+  margin-top: 2rem;
+  font-size: 0.85rem;
+  color: #666;
+}

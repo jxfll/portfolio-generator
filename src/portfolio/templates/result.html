@@ -1,0 +1,44 @@
+{% extends "base.html" %} {% block content %}
+<p><a href="/">← Back</a></p>
+<h2>Portfolio ({{ risk_profile }}, {{ amount }} $, {{ horizon }} years)</h2>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Ticker</th>
+      <th>Cluster</th>
+      <th>Weight</th>
+      <th>Sharpe</th>
+      <th>Return</th>
+      <th>Volatility</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for a in allocation %}
+    <tr>
+      <td>{{ a.ticker }}</td>
+      <td>{{ a.cluster }}</td>
+      <td>{{ "%.1f"|format(a.weight * 100) }}%</td>
+      <td>{{ "%.2f"|format(a.sharpe) }}</td>
+      <td>{{ "%.2f"|format(a.annual_return * 100) }}%</td>
+      <td>{{ "%.2f"|format(a.annual_volatility * 100) }}%</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<div class="metrics">
+  <p>
+    Expected return: <b>{{ "%.2f"|format(metrics.expected_return * 100) }}%</b>
+  </p>
+  <p>
+    Risk (volatility): <b>{{ "%.2f"|format(metrics.volatility * 100) }}%</b>
+  </p>
+  <p>Sharpe: <b>{{ "%.2f"|format(metrics.sharpe) }}</b></p>
+</div>
+
+<div class="charts">
+  <img src="{{ pie_url }}" alt="Portfolio allocation" />
+  <img src="{{ scatter_url }}" alt="Asset clusters" />
+</div>
+{% endblock %}
