@@ -72,9 +72,15 @@ def build_portfolio(
     vol = float(np.sqrt(max(variance, 0.0)))
     sharpe = (exp_ret - settings.risk_free_rate) / vol if vol > 0.0 else 0.0
 
+    weighted_vol = float(np.dot(w, np.asarray(reps["annual_volatility"], dtype=np.float64)))
+    diversification_effect = weighted_vol - vol  # положительная, если диверсификация работает
+
     metrics = {
         "expected_return": round(exp_ret, 4),
         "volatility": round(vol, 4),
+        "weighted_volatility": round(weighted_vol, 4),
+        "diversification_effect": round(diversification_effect, 4),
         "sharpe": round(sharpe, 4),
     }
+
     return reps, metrics

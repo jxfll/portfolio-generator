@@ -20,6 +20,8 @@ class AssetAllocation(BaseModel):
 class PortfolioMetrics(BaseModel):
     expected_return: float
     volatility: float
+    weighted_volatility: float
+    diversification_effect: float
     sharpe: float
 
 

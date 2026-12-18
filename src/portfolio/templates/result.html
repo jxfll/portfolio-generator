@@ -28,17 +28,16 @@
 </table>
 
 <div class="metrics">
-  <p>
-    Expected return: <b>{{ "%.2f"|format(metrics.expected_return * 100) }}%</b>
-  </p>
-  <p>
-    Risk (volatility): <b>{{ "%.2f"|format(metrics.volatility * 100) }}%</b>
-  </p>
-  <p>Sharpe: <b>{{ "%.2f"|format(metrics.sharpe) }}</b></p>
+    <p>Expected return: <b>{{ "%.2f"|format(metrics.expected_return * 100) }}%</b></p>
+    <p>Portfolio risk (accounting for correlations): <b>{{ "%.2f"|format(metrics.volatility * 100) }}%</b></p>
+    <p>Weighted average volatility (without diversification): <b>{{ "%.2f"|format(metrics.weighted_volatility * 100) }}%</b></p>
+    <p>Diversification effect: <b>{{ "%.2f"|format(metrics.diversification_effect * 100) }}%</b></p>
+    <p>Sharpe: <b>{{ "%.2f"|format(metrics.sharpe) }}</b></p>
 </div>
 
 <div class="charts">
-  <img src="{{ pie_url }}" alt="Portfolio allocation" />
-  <img src="{{ scatter_url }}" alt="Asset clusters" />
+    <img src="{{ pie_url }}" alt="Portfolio allocation">
+    <img src="{{ scatter_url }}" alt="Asset clusters">
+    <img src="{{ dendro_url }}" alt="Asset dendrogram">
 </div>
 {% endblock %}

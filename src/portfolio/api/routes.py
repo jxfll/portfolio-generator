@@ -3,7 +3,7 @@ from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 from portfolio.config import settings
 from portfolio.schemas import AssetAllocation, PortfolioMetrics, PortfolioResponse
-from portfolio.services.charts import clusters_scatter, portfolio_pie
+from portfolio.services.charts import clusters_scatter, dendrogram_chart, portfolio_pie
 from portfolio.services.clustering import build_portfolio, fit_clusters
 from portfolio.services.data import get_features_and_returns
 
@@ -47,9 +47,10 @@ def generate(
     features, returns = get_features_and_returns()
     reps, metrics = build_portfolio(features, returns, risk_profile)
 
-    clustered, _ = fit_clusters(features)
+    clustered, Z = fit_clusters(features)
     scatter_url = clusters_scatter(clustered, reps)
     pie_url = portfolio_pie(reps)
+    dendro_url = dendrogram_chart(Z, [str(t) for t in clustered["ticker"].tolist()])
 
     allocations = _to_allocations(reps)
 
@@ -64,6 +65,7 @@ def generate(
             "horizon": horizon,
             "scatter_url": scatter_url,
             "pie_url": pie_url,
+            "dendro_url": dendro_url,
         },
     )
 

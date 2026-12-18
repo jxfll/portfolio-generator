@@ -6,7 +6,7 @@ PACKAGE_DIR = Path(__file__).resolve().parent
 
 
 class Settings(BaseSettings):
-    risk_free_rate: float = 0.05
+    risk_free_rate: float = 0.01
     n_clusters: int = 4
 
     data_path: Path = PROJECT_ROOT / "data" / "assets.csv"
