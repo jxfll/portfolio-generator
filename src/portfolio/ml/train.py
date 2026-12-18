@@ -8,7 +8,7 @@ from sklearn.cluster import AgglomerativeClustering
 from sklearn.metrics import silhouette_score
 from portfolio.config import settings
 from portfolio.services.charts import dendrogram_chart
-from portfolio.services.clustering import fit_clusters
+from portfolio.services.clustering import CLUSTER_FEATURES, fit_clusters
 from portfolio.services.data import get_features
 
 
@@ -55,7 +55,7 @@ def main() -> None:
     tickers = [str(t) for t in clustered["ticker"].tolist()]
     dendrogram_chart(Z, tickers)
 
-    X = np.asarray(clustered[["annual_return", "annual_volatility"]], dtype=np.float64)
+    X = np.asarray(clustered[CLUSTER_FEATURES], dtype=np.float64)
     k_values: list[int] = []
     scores: list[float] = []
     for k in range(2, 7):

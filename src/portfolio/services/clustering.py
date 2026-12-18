@@ -13,12 +13,14 @@ AGGRESSIVENESS: dict[str, float] = {
     "aggressive": 0.8,
 }
 
+CLUSTER_FEATURES = ["annual_return", "annual_volatility", "max_drawdown", "market_corr"]
+
 
 def fit_clusters(
     features: pd.DataFrame, n_clusters: int | None = None
 ) -> tuple[pd.DataFrame, np.ndarray]:
     n_clusters = n_clusters or settings.n_clusters
-    X = np.asarray(features[["annual_return", "annual_volatility"]], dtype=np.float64)
+    X = np.asarray(features[CLUSTER_FEATURES], dtype=np.float64)
     X_scaled = StandardScaler().fit_transform(X)
 
     Z = linkage(X_scaled, method="ward")
